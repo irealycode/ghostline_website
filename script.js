@@ -12,7 +12,7 @@ const onScroll = () => {
   else if (scrollY < 32) head.removeAttribute("data-floating");
 };
 addEventListener("scroll", onScroll, { passive: true });
-onScroll();
+requestAnimationFrame(onScroll);
 function menu(open) {
   head.toggleAttribute("data-open", open);
   burger.setAttribute("aria-expanded", String(open));
@@ -90,12 +90,12 @@ if (player) {
   const toggle = $("[data-hero-toggle]");
   const video = $("video", player);
   const still = matchMedia("(prefers-reduced-motion: reduce)");
-  let seen = true;
+  let seen = false;
+  let ready = false;
   let stopped = false;
   hero.muted = true;
   const sync = () => {
-    const play = seen && !document.hidden && !player.open && !still.matches && !stopped;
-    hero.autoplay = play;
+    const play = ready && seen && !document.hidden && !player.open && !still.matches && !stopped;
     if (play) hero.play().catch(() => {});
     else if (!hero.paused) hero.pause();
   };
@@ -109,7 +109,10 @@ if (player) {
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }).observe(hero);
   document.addEventListener("visibilitychange", sync);
   still.addEventListener("change", sync);
-  sync();
+  // After the page is up, so the film never holds it back.
+  const begin = () => setTimeout(() => { ready = true; sync(); }, 900);
+  if (document.readyState === "complete") begin();
+  else addEventListener("load", begin, { once: true });
   for (const link of $$("[data-film]")) link.addEventListener("click", (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
