@@ -116,11 +116,11 @@
     </nav>
     <div class="legal-in">
       <h1>Privacy policy</h1>
-      <p class="dated">Version 1. In force from 30 November 2026.</p>
+      <p class="dated">Version 2. In force from 30 November 2026.</p>
       <div class="short"><h2>In short</h2><ul>
         <li>Case files stay on the computers of the firm that made them. We do not receive them.</li>
         <li>This website has no cookies, no adverts and no tracking.</li>
-        <li>We hold account email addresses, what is needed to keep people signed in, and the replay requests we are sent.</li>
+        <li>We hold account email addresses, what is needed to keep people signed in, the replay requests we are sent, and the numbers of companies an account asks us to watch.</li>
         <li>When research runs, what it needs goes to the AI provider and the sites the firm uses.</li>
         <li>We do not sell personal data.</li>
       </ul></div>
@@ -145,6 +145,13 @@
           <li>how many property lookups the account made each day, and from which IP address, to keep within our limits. What was looked up is not saved; and</li>
           <li>if you use AI through our server, how much of your allowance is used. The content passes through to the AI provider and is not saved by us.</li>
         </ul>
+        <p>If you choose to watch companies, and only after you agree to it, our server also holds:</p>
+        <ul>
+          <li>the numbers of the companies you watch, when each was added, and when you agreed;</li>
+          <li>your choices about emails, and which changes you were told of; and</li>
+          <li>for each watched company, the last reading of its public Companies House record and what has changed. That includes the names, roles, dates of appointment and months of birth of its officers, the names of its owners and lenders, and whether a director&rsquo;s name and month of birth appear on the register of disqualified directors.</li>
+        </ul>
+        <p>Company numbers, readings and changes are encrypted on the server. The key has to be on the server for the checks to run, so this protects copies of the database rather than everything on a running server. Your client, your case, your notes and your findings are never sent. Emails about changes name the company and what changed, and every one has a link to stop them.</p>
         <p>If we offer sign-in with Google or Apple and you choose it, they confirm your email address to us.</p>
         <p>When ghostline looks for an update, GitHub, where updates are kept, receives your IP address.</p>
         <p>If you email us or buy from us, we keep the correspondence, the order and the invoice.</p></section>
@@ -158,6 +165,7 @@
           <tr><td>Run research, ask a question or have something weighed</td><td>The question, and the findings and pages it needs</td><td>The AI provider you connected: Anthropic, OpenAI or Google, or Anthropic through our server</td></tr>
           <tr><td>Search the web or save a copy of a source</td><td>The search words, or a visit to the page</td><td>The search engine or the site</td></tr>
           <tr><td>Check a register</td><td>The name or number</td><td>The register, such as Companies House</td></tr>
+          <tr><td>Watch a company</td><td>Its number, with your account</td><td>Our server, which asks Companies House without saying who asked</td></tr>
           <tr><td>Look up corporate property</td><td>The company or title number</td><td>Our server</td></tr>
           <tr><td>Trace an identity</td><td>The email, phone number, username or site you typed (Gravatar receives only a fingerprint of an email)</td><td>The services named in that window before you start</td></tr>
         </tbody></table></div>
@@ -168,7 +176,8 @@
         <p>You can turn this off at any time under Settings, Usage data, and it then stops in every window.</p></section>
 
       <section id="subjects"><h2>8. If you have been researched</h2>
-        <p>Firms use ghostline to check companies and the people connected with them, from public records, websites and their own information. The firm decides whom to research, why and for how long, and it is responsible to you for that. ghostline does not keep a database of the people researched, and we cannot see firms&rsquo; case files, so we usually cannot tell whether one holds information about you.</p>
+        <p>Firms use ghostline to check companies and the people connected with them, from public records, websites and their own information. The firm decides whom to research, why and for how long, and it is responsible to you for that. We cannot see firms&rsquo; case files, so we usually cannot tell whether one holds information about you.</p>
+        <p>If a firm watches a company, our server keeps that company&rsquo;s public Companies House record as section 4 describes, and you may be in it as an officer or owner. We take it from Companies House, use it only to tell the firm what changed on the register, and delete it when nobody watches the company. You can ask us for it, or object, at the address in section 13.</p>
         <p>If you think a firm does, ask the firm. If you write to us, we will pass on your request where we can identify the firm. Our copy of HM Land Registry&rsquo;s published data lists companies that own property. It does not list private individuals as owners.</p></section>
 
       <section id="why"><h2>9. Why, and for how long</h2>
@@ -178,6 +187,8 @@
           <tr><td>Sign-in codes</td><td>The same, and security</td><td>10 minutes</td></tr>
           <tr><td>Signed-in devices</td><td>The same, and security</td><td>Until you sign out or the account is deleted</td></tr>
           <tr><td>Daily property lookup counts and IP address</td><td>Our legitimate interest in preventing misuse and keeping to our data licence</td><td>12 months</td></tr>
+          <tr><td>Companies watched, email choices and changes told</td><td>To perform our contract, which you ask for by agreeing to it</td><td>Until you stop watching the company or the account is deleted</td></tr>
+          <tr><td>Public records of watched companies, and what changed</td><td>The legitimate interest of the firm, and ours, in knowing when a company it deals with changes</td><td>Readings until nobody watches the company; changes for one year, or until nobody watches it if sooner</td></tr>
           <tr><td>AI allowance used</td><td>To perform our contract</td><td>Until the account is deleted</td></tr>
           <tr><td>Anonymous usage events</td><td>Our legitimate interest in improving the application, with a switch to turn them off</td><td>As long as our PostHog plan keeps them, and never more than seven years</td></tr>
           <tr><td>Orders and invoices</td><td>To perform our contract and to meet tax and accounting law</td><td>Six years after the end of the financial year</td></tr>
@@ -188,7 +199,7 @@
         <p>These providers handle data for us, under their terms:</p>
         <div class="tbl"><table><thead><tr><th scope="col">Provider</th><th scope="col">For</th></tr></thead><tbody>
           <tr><td>OVHcloud</td><td>Our server, app.ghostln.com</td></tr>
-          <tr><td>Brevo</td><td>Sending sign-in codes and delivering replay requests</td></tr>
+          <tr><td>Brevo</td><td>Sending sign-in codes and emails about watched companies, and delivering replay requests</td></tr>
           <tr><td>Namecheap</td><td>Our domain, and forwarding email sent to hello@ghostln.com</td></tr>
           <tr><td>Anthropic</td><td>AI used through our server, when you use it</td></tr>
           <tr><td>PostHog</td><td>Anonymous usage events</td></tr>
@@ -197,7 +208,7 @@
         <p>AI providers and other services you connect yourself act for you, under your agreement with them. We otherwise share personal data only with professional advisers, with a business that takes over ghostline and keeps to this policy, or where the law requires it.</p></section>
 
       <section id="where"><h2>11. Where it is held</h2>
-        <p>We work from Morocco, so what you send us is read there, and our server is in Australia. Anthropic, PostHog and GitHub are in the United States, Brevo is in the European Union, and Namecheap is in the United States. The UK government has not found the law of Morocco or Australia equivalent to UK law for this purpose, and has done so for the United States only for organisations certified under the UK extension to the EU-US Data Privacy Framework. The data we hold outside the UK is limited to what sections 2, 3, 4 and 7 describe. Where UK law requires a safeguard for a transfer, we use the UK International Data Transfer Addendum or Agreement, or an exception the law allows, such as a transfer needed for a contract with you. Write to us for a copy of the safeguard that applies.</p></section>
+        <p>We work from Morocco, so what you send us is read there, and our server is in Australia. Anthropic, PostHog and GitHub are in the United States, Brevo is in the European Union, and Namecheap is in the United States. The UK government has not found the law of Morocco or Australia equivalent to UK law for this purpose, and has done so for the United States only for organisations certified under the UK extension to the EU-US Data Privacy Framework. The data we hold outside the UK is limited to what sections 2, 3, 4, 7 and 8 describe. Where UK law requires a safeguard for a transfer, we use the UK International Data Transfer Addendum or Agreement, or an exception the law allows, such as a transfer needed for a contract with you. Write to us for a copy of the safeguard that applies.</p></section>
 
       <section id="safe"><h2>12. Keeping it safe</h2>
         <p>Connections to our server are encrypted. Sign-in codes and session keys are kept only as hashes. The server runs under its own restricted account, and only those who run ghostline have access to it. If a breach is likely to put people at risk, we tell the regulator and those affected as the law requires.</p></section>
