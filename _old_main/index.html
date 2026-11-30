@@ -1,0 +1,161 @@
+﻿<!doctype html>
+<html lang="en" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="description" content="Trace company ownership, check public records, and follow changes with Ghostline. Early access will be through a waitlist.">
+  <meta property="og:title" content="Ghostline | Follow the evidence">
+  <meta property="og:description" content="An investigation workspace for tracing ownership, checking records, and watching what changes.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Ghostline | Follow the evidence</title>
+  <link rel="icon" href="assets/ghost.png" type="image/png">
+  <link rel="preload" href="assets/instrument-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/instrument-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/source-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/signin-graph.css">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="assets/signin-graph.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-nav" aria-label="Site header">
+    <a href="#top" class="wordmark">
+      <img src="assets/ghost.png" width="19" height="24" alt="">
+      <span>ghostline</span>
+    </a>
+    <nav id="site-links" aria-label="Sections">
+      <a href="#investigations">Investigations</a>
+      <a href="#records">Public records</a>
+      <a href="#monitoring">Monitoring</a>
+    </nav>
+    <a class="button primary nav-waitlist" href="#waitlist">Waitlist <span class="arrow" aria-hidden="true"></span></a>
+    <button type="button" class="menu-toggle" aria-controls="site-links" aria-expanded="false" aria-label="Open menu"><span aria-hidden="true"></span></button>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <picture class="hero-plate" aria-hidden="true">
+        <source media="(max-width: 640px)" srcset="assets/apricot-glass-small.webp">
+        <img src="assets/apricot-glass.webp" width="1536" height="1024" alt="" fetchpriority="low">
+      </picture>
+      <div class="hero-copy content">
+        <h1 id="hero-title">
+          <span class="hero-line" data-rise>Investigate companies and people.</span>
+          <em class="hero-line" data-rise>Follow the evidence.</em>
+        </h1>
+        <p class="hero-summary" data-rise>See who owns what, where the money goes, and which records back up your findings.</p>
+        <div class="actions" data-rise>
+          <a class="button primary" href="#waitlist">Early access waitlist <span class="arrow" aria-hidden="true"></span></a>
+          <a class="button secondary" href="#investigations">Explore the features <span class="arrow" aria-hidden="true"></span></a>
+        </div>
+      </div>
+      <div class="graph-wrap content">
+        <div class="graph-art" role="img" aria-label="An animated sample relationship map. People, companies, and records appear around the subject as Ghostline draws the connections." data-graph></div>
+        <button type="button" class="motion-toggle" hidden>Pause motion</button>
+      </div>
+    </section>
+
+    <section class="investigations content" id="investigations" aria-labelledby="investigations-title">
+      <div class="section-intro">
+        <h2 id="investigations-title">From a name <em>to a dossier.</em></h2>
+        <p>Confirm who you’re investigating, then follow their connections and ask questions about the records Ghostline finds.</p>
+      </div>
+
+      <div class="investigation-pair">
+        <article>
+          <h3>Confirm the right subject</h3>
+          <p>Compare likely matches before the investigation starts.</p>
+          <figure class="app-fragment subject-fragment" data-fragment aria-label="Two possible matches for a company search">
+            <b class="fragment-heading">Which Example Works?</b>
+            <div class="match-options">
+              <div class="match-option" data-reveal>
+                <b>Example Works Ltd</b>
+                <span>Civil engineering · England</span>
+                <small>Companies House</small>
+              </div>
+              <div class="match-option" data-reveal>
+                <b>Example Works Studio Ltd</b>
+                <span>Design services · England</span>
+                <small>Companies House</small>
+              </div>
+            </div>
+          </figure>
+        </article>
+        <article>
+          <h3>Ask about the evidence</h3>
+          <p>Ask a follow-up and see which sources support the answer.</p>
+          <figure class="app-fragment ask-fragment" data-fragment aria-label="A sample question and cited answer in Ghostline">
+            <p class="ask-question" data-reveal>Who ultimately owns and controls it?</p>
+            <div class="ask-result">
+              <span class="ask-reading" aria-hidden="true"><img src="assets/ghost.png" width="14" height="17" alt="" loading="lazy">Reading the search</span>
+              <p class="ask-answer" data-reveal>The filings name the founders and backers. <b>The current ownership split is uncertain.</b> <span class="source-chip">s1</span> <span class="source-chip">s2</span></p>
+            </div>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <section class="feature records content" id="records" aria-labelledby="records-title">
+      <div class="feature-copy">
+        <h2 id="records-title">From the register <em>to the dossier.</em></h2>
+        <p>Look up companies with Companies House and search HM Land Registry datasets by property title. Save cited results to the case so you can find them again.</p>
+      </div>
+
+      <figure class="app-fragment records-fragment" data-fragment aria-label="Sample saved company and property records">
+        <b class="fragment-heading">Saved evidence</b>
+        <div class="evidence-row" data-reveal>
+          <div><b>AB123</b><small>Property title · Halden Group plc</small></div>
+          <span class="registry-tag">HM Land Registry</span>
+        </div>
+        <div class="evidence-row" data-reveal>
+          <div><b>Halden Group plc</b><small>Company · 00001234</small></div>
+          <span class="registry-tag">Companies House</span>
+        </div>
+      </figure>
+    </section>
+
+    <section class="feature monitoring content" id="monitoring" aria-labelledby="monitoring-title">
+      <div class="feature-copy">
+        <h2 id="monitoring-title">See what changes <em>after the search.</em></h2>
+        <p>Step back through the timeline to see what was on record at the time. While Ghostline is running, it checks official registers daily for subjects you watch.</p>
+      </div>
+
+      <figure class="app-fragment timeline-fragment" data-fragment aria-label="Sample company timeline with a new filing">
+        <b class="fragment-heading">Timeline</b>
+        <div class="timeline">
+          <div class="timeline-marker" aria-hidden="true"><span>As of 20 Nov</span></div>
+          <ol>
+            <li><time datetime="11-07">7 Nov</time><span>Charge registered</span></li>
+            <li><time datetime="11-13">13 Nov</time><span>Director appointed</span></li>
+            <li><time datetime="11-20">20 Nov</time><span>Accounts filed</span></li>
+          </ol>
+        </div>
+        <div class="change-row" data-reveal>
+          <b>Accounts filed</b>
+          <small>Halden Group plc · Official registers</small>
+        </div>
+      </figure>
+    </section>
+
+    <section class="waitlist content" id="waitlist" aria-labelledby="waitlist-title">
+      <h2 id="waitlist-title">The Ghostline <em>waitlist.</em></h2>
+      <p>Early access will be by invitation. Waitlist sign-ups will open here.</p>
+    </section>
+  </main>
+
+  <footer class="footer content">
+    <a href="#top" class="wordmark">
+      <img src="assets/ghost.png" width="19" height="24" alt="" loading="lazy">
+      <span>ghostline</span>
+    </a>
+    <a href="#waitlist">Early access waitlist <span class="arrow" aria-hidden="true"></span></a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,53 @@
+/* Generated from src/signin-art.css. The website supplies the surrounding palette. */
+.gl-graph { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.gl-art-caption { position: absolute; left: 0; right: 0; bottom: 22px; margin: 0; padding: 0 28px; text-align: center; text-wrap: balance; color: var(--secondary); font: 600 13.5px var(--sans); }
+
+/* The pills and lines, as on the graph. */
+.gl-n rect { fill: var(--card); stroke: color-mix(in srgb, var(--hair) 70%, var(--quiet)); stroke-width: 1; transition: stroke 0.5s, opacity 0.5s; }
+.gl-n text { fill: var(--ink); font: 600 13.5px var(--sans); transition: opacity 0.5s; }
+.gl-n.ring2 text { font-size: 12px; fill: var(--secondary); }
+.gl-n .dot { transition: opacity 0.5s; }
+.gl-n.subject rect { fill: url(#gl-gloss); stroke: none; filter: drop-shadow(0 6px 12px rgb(242 97 32 / 0.45)); }
+.gl-n.subject text { fill: #fff; font-size: 17px; font-weight: 700; }
+.gl-n.subject .type { fill: rgb(255 255 255 / 0.82); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; }
+.gl-e { fill: none; stroke: var(--edge); stroke-width: 1.2; transition: stroke 0.5s, stroke-width 0.5s; }
+.gl-lead { fill: none; stroke: var(--lead); stroke-width: 1.6; stroke-dasharray: 5 5; opacity: 0.55; }
+.gl-word { fill: var(--accent-ink); font: 700 12px var(--sans); paint-order: stroke; stroke: var(--paper); stroke-width: 4px; opacity: 0; transition: opacity 0.5s 0.25s; }
+.gl-badge.flag circle { stroke: var(--card); stroke-width: 1.6; }
+.gl-badge.flag.sanctions circle { fill: var(--sanction); }
+.gl-badge.flag.pep circle { fill: var(--pep); }
+.gl-badge.flag text { fill: #fff; font: 800 9.5px var(--sans); }
+.gl-n.flagged rect { animation: gl-flagged 0.4s ease var(--fd, 0ms) both; }
+.gl-badge.news { fill: var(--lead); stroke: var(--card); stroke-width: 1.8; }
+
+/* Arriving: each line draws out from the thing it hangs on, then its pill pops in (the graph's own entrance). */
+.gl-n .body { transform-box: fill-box; transform-origin: center; animation: gl-node-in 0.55s cubic-bezier(0.2, 0.9, 0.3, 1) var(--d, 0ms) both; }
+.gl-e { stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: gl-edge-draw 0.75s cubic-bezier(0.3, 0.7, 0.2, 1) var(--d, 0ms) both; }
+.gl-lead { animation: gl-lead-in 0.6s ease var(--d, 0ms) both; }
+.gl-badge { transform-box: fill-box; transform-origin: center; animation: gl-badge-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) both; }
+@keyframes gl-node-in { 0% { opacity: 0; transform: scale(0.35); } 55% { opacity: 1; transform: scale(1.1); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes gl-edge-draw { from { stroke-dashoffset: 1; opacity: 0.25; } to { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes gl-lead-in { from { opacity: 0; } to { opacity: 0.55; } }
+@keyframes gl-flagged { to { stroke: var(--sanction); stroke-width: 1.6; } }
+@keyframes gl-badge-in { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: scale(1); } }
+
+/* One path lit, with its words; the rest steps back, as when a path is shown on the graph. */
+.gl-scene.lit .gl-e:not(.on) { stroke: rgb(255 255 255 / 0.06); }
+.gl-scene.lit .gl-e.on { stroke: var(--accent); stroke-width: 1.6; }
+.gl-scene.lit .gl-word { opacity: 1; }
+.gl-scene.lit .gl-n:not(.on) :is(rect, text, .dot) { opacity: 0.32; }
+/* (Badges and leads keep their entrance's opacity, so they step back through their paint instead.) */
+.gl-scene.lit .gl-n:not(.on) .gl-badge, .gl-scene.lit .gl-n:not(.on) .gl-badge circle { fill-opacity: 0.32; stroke-opacity: 0.32; }
+.gl-scene.lit .gl-lead { stroke-opacity: 0.35; }
+.gl-lead { transition: stroke-opacity 0.5s; }
+.gl-badge circle, .gl-badge { transition: fill-opacity 0.5s, stroke-opacity 0.5s; }
+.gl-scene.lit .gl-n.on:not(.subject) rect { stroke: var(--accent); stroke-width: 1.4; }
+
+/* Going: the whole picture fades and settles back, before the next one. */
+.gl-scene { transform-origin: 220px 262px; transition: opacity 0.7s ease, transform 0.7s ease; }
+.gl-scene.out { opacity: 0; transform: scale(0.96); }
+
+/* Reduced motion, or a still picture: everything already there. */
+.gl-scene.still :is(.body, .gl-e, .gl-lead, .gl-badge) { animation: none; }
+.gl-scene.still .gl-n.flagged rect { animation-duration: 0s; animation-delay: 0s; }
+.gl-scene.still .gl-e { stroke-dashoffset: 0; }
