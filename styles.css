@@ -69,7 +69,7 @@ h3 { font-size: 19px; line-height: 1.3; letter-spacing: -.01em; }
 .hero h1 { font-size: clamp(42px, 4.4vw, 62px); text-wrap: initial; }
 .hero-film { position: relative; min-width: 0; }
 .hero-video { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; }
-.video-toggle { display: block; margin: 8px 0 0 auto; padding: 5px 0 5px 12px; border: 0; background: none; font-size: 12px; color: var(--slate); text-decoration: underline; text-underline-offset: 3px; }
+.video-toggle { display: block; margin: 8px 0 0 auto; padding: 11px 0 11px 14px; border: 0; background: none; font-size: 13px; color: var(--slate); text-decoration: underline; text-underline-offset: 3px; }
 .hero-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 24px; }
 .film-link { display: inline-flex; align-items: center; gap: 13px; font-size: 14px; font-weight: 600; text-decoration: none; }
 .film-link:hover { text-decoration: underline; }
@@ -211,6 +211,7 @@ details p { max-width: 38em; padding: 0 44px 22px 0; color: var(--slate); }
 .foot-in { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 34px; }
 .foot .mark { color: #fff; }
 .foot nav { display: flex; gap: 24px; margin-left: auto; }
+.foot nav a { padding: 8px 0; }
 .attr { flex-basis: 100%; font-size: 13px; line-height: 1.5; color: #a9bac6; }
 .player { width: min(1200px, calc(100vw - 24px)); padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: #111; }
 .player::backdrop { background: rgb(12 20 30 / .8); }
@@ -222,6 +223,7 @@ details p { max-width: 38em; padding: 0 44px 22px 0; color: var(--slate); }
 .legal-page { background: var(--sheet); }
 .legal-page .site-head { --bar: var(--sheet); }
 .legal { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: clamp(28px, 6vw, 92px); padding-block: 44px 100px; }
+.legal:not(:has(.toc)) { grid-template-columns: minmax(0, 1fr); min-height: calc(100vh - 226px); align-content: center; }
 .legal h1 { font-size: clamp(36px, 4.4vw, 56px); }
 .legal-in { max-width: 44em; }
 .legal .dated { margin-top: 12px; color: var(--slate); }
