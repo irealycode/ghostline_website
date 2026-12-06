@@ -125,7 +125,7 @@ if (player) {
   player.addEventListener("click", (e) => { if (e.target === player) player.close(); });
 }
 
-// --- the replay request ---
+// --- the sample file request ---
 
 const form = $("[data-form]");
 if (form) {
@@ -139,14 +139,14 @@ if (form) {
   const good = (el) => (el.type === "email" ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()) : el.value.trim().length > 1);
   const needed = $$("[required]", form);
   for (const el of needed) el.addEventListener("input", () => { if (el.getAttribute("aria-invalid") === "true" && good(el)) el.removeAttribute("aria-invalid"); });
-  const draft = (d) => `mailto:${conf.email}?subject=${encodeURIComponent("Case replay")}&body=${encodeURIComponent(`Name: ${d.name}\nFirm: ${d.firm}\nEmail: ${d.email}\nCompany to replay: ${d.company}\nUK reports a month: ${d.cases}\n`)}`;
+  const draft = (d) => `mailto:${conf.email}?subject=${encodeURIComponent("Sample file")}&body=${encodeURIComponent(`Name: ${d.name}\nFirm: ${d.firm}\nEmail: ${d.email}\nUK reports a month: ${d.cases}\n`)}`;
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const bad = needed.filter((el) => !good(el));
     for (const el of needed) el.toggleAttribute("aria-invalid", false);
     for (const el of bad) el.setAttribute("aria-invalid", "true");
     if (bad.length) {
-      say(bad[0].type === "email" ? "Enter a work email we can send the replay to." : `Fill in “${bad[0].closest("label").firstChild.textContent.trim()}” first.`, true);
+      say(bad[0].type === "email" ? "Enter a work email we can send the sample file to." : `Fill in “${bad[0].closest("label").firstChild.textContent.trim()}” first.`, true);
       bad[0].focus();
       return;
     }
@@ -157,7 +157,7 @@ if (form) {
       const r = await fetch(conf.endpoint, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(d) });
       if (!r.ok) throw new Error(String(r.status));
       form.setAttribute("data-sent", "");
-      say(`Thank you. I will email your replay of ${d.company} to ${d.email} within 48 hours, or tell you if there is a wait.`);
+      say(`Thank you. I will email the sample file to ${d.email} within 48 hours.`);
     } catch {
       // Their own email does the job when the server does not answer.
       say("This could not be sent from here. ", true);
