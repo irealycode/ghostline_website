@@ -5,6 +5,26 @@
   const dialog = document.querySelector(".install-dialog");
   if (!dialog || typeof dialog.showModal !== "function") return;
   const download = dialog.querySelector("[data-windows-download]");
+  const steps = [...dialog.querySelectorAll("[data-install-step]")];
+  const back = dialog.querySelector("[data-install-back]");
+  const next = dialog.querySelector("[data-install-next]");
+  let current = 0;
+  const showStep = (step) => {
+    current = Math.max(0, Math.min(steps.length - 1, step));
+    for (const button of steps) {
+      if (Number(button.dataset.installStep) === current) button.setAttribute("aria-current", "step");
+      else button.removeAttribute("aria-current");
+    }
+    for (const panel of dialog.querySelectorAll("[data-install-panel]")) panel.hidden = Number(panel.dataset.installPanel) !== current;
+    back.disabled = current === 0;
+    next.disabled = current === steps.length - 1;
+    dialog.querySelector("[data-install-count]").textContent = `Step ${current + 1} of ${steps.length}`;
+    // Keep keyboard focus in the walkthrough when a navigation button becomes disabled.
+    if ((back.disabled && document.activeElement === back) || (next.disabled && document.activeElement === next)) steps[current].focus({ preventScroll: true });
+  };
+  for (const button of steps) button.addEventListener("click", () => showStep(Number(button.dataset.installStep)));
+  back.addEventListener("click", () => showStep(current - 1));
+  next.addEventListener("click", () => showStep(current + 1));
   for (const link of document.querySelectorAll('[data-asset="exe"], [data-asset="msi"]')) {
     link.setAttribute("aria-haspopup", "dialog");
     link.addEventListener("click", (event) => {
@@ -12,9 +32,12 @@
       event.preventDefault();
       const kind = link.dataset.asset === "msi" ? ".msi" : ".exe";
       download.href = link.href;
-      dialog.querySelector("[data-installer-kind]").textContent = kind;
+      const filename = decodeURIComponent(new URL(link.href).pathname.split("/").pop());
+      for (const name of dialog.querySelectorAll("[data-installer-name]")) name.textContent = filename;
       dialog.querySelector("[data-installer-format]").textContent = `${kind} · Windows 10 and 11`;
+      showStep(0);
       dialog.showModal();
+      dialog.scrollTop = 0;
     });
   }
   // The native dialog handles Escape, focus trapping and returning focus to the download link.

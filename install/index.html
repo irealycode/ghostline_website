@@ -23,7 +23,7 @@
   <link rel="preload" href="../assets/instrument-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/instrument-sans-600.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Change the version when install styles change so cached home-page CSS cannot hide the new layout. -->
-  <link rel="stylesheet" href="/styles.css?v=20261211-install-2">
+  <link rel="stylesheet" href="/styles.css?v=20261211-install-3">
   <script>
     // Which computer this is, before anything is drawn: its download becomes the main one (install.js, below the cards).
     (function () {
@@ -33,7 +33,7 @@
     })();
   </script>
   <script src="../script.js" defer></script>
-  <script src="/install/install.js?v=20261211-install-2" defer></script>
+  <script src="/install/install.js?v=20261211-install-3" defer></script>
 </head>
 <body class="install-page" id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -104,14 +104,53 @@
     <div class="install-dialog-in">
       <form method="dialog" class="install-dialog-close"><button type="submit" aria-label="Close installation steps" autofocus>&times;</button></form>
       <p class="install-dialog-label"><img src="../assets/icons/windows.svg" width="20" height="20" alt=""> Installing on Windows</p>
-      <h2 id="windows-install-title">A quick note before you install.</h2>
-      <p id="windows-install-note">The Windows app is currently unsigned, so Windows may show &ldquo;Unknown publisher&rdquo; or &ldquo;Windows protected your PC&rdquo;. <b>We&rsquo;re currently working on Windows code signing.</b></p>
-      <ol class="install-steps">
-        <li><div><h3>Download and check the installer</h3><p>Save the file using the button below. Before opening it, you can upload the installer to <a href="https://www.virustotal.com/gui/home/upload" target="_blank" rel="noopener noreferrer">VirusTotal</a> (free for personal, non-commercial use) or <a href="https://virusscan.jotti.org/" target="_blank" rel="noopener noreferrer">Jotti&rsquo;s malware scan</a> (free) to check it with multiple antivirus engines.</p></div></li>
-        <li><div><h3>Open the downloaded file</h3><p>Find the <b data-installer-kind>.exe</b> installer in your Downloads folder and double-click it.</p></div></li>
-        <li><div><h3>If SmartScreen appears</h3><p>Only if you trust the download, choose <b>More info</b>, then <b>Run anyway</b>. Follow the installer&rsquo;s prompts to finish.</p></div></li>
-      </ol>
-      <p class="install-dialog-fine">A clean scan is not a guarantee of safety. If a scan flags a threat or Windows won&rsquo;t let you continue, <a href="mailto:hello@ghostln.com?subject=Installing%20ghostline%20on%20Windows">contact us</a> before installing.</p>
+      <h2 id="windows-install-title">Here&rsquo;s what you&rsquo;ll see.</h2>
+      <p id="windows-install-note">The Windows app is currently unsigned. <b>We&rsquo;re working on Windows code signing.</b> If SmartScreen appears, these are the steps to follow.</p>
+
+      <div class="install-walkthrough" aria-label="Windows installation walkthrough">
+        <nav class="install-step-nav" aria-label="Preview installation steps">
+          <button type="button" data-install-step="0" aria-current="step" aria-controls="install-preview-open"><span>1</span> Open installer</button>
+          <button type="button" data-install-step="1" aria-controls="install-preview-info"><span>2</span> More info</button>
+          <button type="button" data-install-step="2" aria-controls="install-preview-run"><span>3</span> Run anyway</button>
+        </nav>
+
+        <div class="install-preview" id="install-preview-open" data-install-panel="0">
+          <div class="windows-files" role="img" aria-label="Illustration of the ghostline installer in your Windows Downloads folder">
+            <div class="windows-files-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7V5h7l2 2h9v12H3Z"/></svg><span>File Explorer</span><span class="windows-window-close" aria-hidden="true">&times;</span></div>
+            <div class="windows-files-path"><span aria-hidden="true">&larr;</span> <b>Downloads</b></div>
+            <div class="windows-file-list"><span class="windows-file-heading">Name</span><div class="windows-file-selected"><svg class="windows-file-icon" viewBox="0 0 32 40" fill="none" aria-hidden="true"><path d="M5 1h15l7 7v31H5Z" fill="#fff" stroke="#8a9aaa"/><path d="M20 1v8h7" stroke="#8a9aaa"/><path d="M10 17h12v12H10Z" fill="#0078d4"/><path d="M16 17v12m-6-6h12" stroke="#fff"/></svg><span data-installer-name>ghostline_0.1.11_x64-setup.exe</span><svg class="install-click-pointer" viewBox="0 0 24 30" aria-hidden="true"><path d="M3 2v22l6-5 4 9 4-2-4-9h8Z" fill="white" stroke="#17283a" stroke-width="1.5" stroke-linejoin="round"/></svg></div></div>
+            <div class="windows-files-tip">Double-click the downloaded installer</div>
+          </div>
+          <p class="install-preview-caption"><b>Open the installer.</b> Download the file below, then find it in your Downloads folder.</p>
+        </div>
+
+        <div class="install-preview" id="install-preview-info" data-install-panel="1" hidden>
+          <div class="windows-smartscreen" role="img" aria-label="SmartScreen illustration: Windows protected your PC. The More info link is highlighted.">
+            <span class="windows-window-close" aria-hidden="true">&times;</span>
+            <p class="windows-warning-title">Windows protected your PC</p>
+            <p class="windows-warning-copy">Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</p>
+            <span class="windows-highlight windows-more-info">More info<svg class="install-click-pointer" viewBox="0 0 24 30" aria-hidden="true"><path d="M3 2v22l6-5 4 9 4-2-4-9h8Z" fill="white" stroke="#17283a" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+            <div class="windows-warning-actions"><span class="windows-preview-button">Don&rsquo;t run</span></div>
+          </div>
+          <p class="install-preview-caption"><b>Choose &ldquo;More info&rdquo;.</b> If this warning appears, this link reveals the app details and another option.</p>
+        </div>
+
+        <div class="install-preview" id="install-preview-run" data-install-panel="2" hidden>
+          <div class="windows-smartscreen" role="img" aria-label="Expanded SmartScreen illustration: Publisher is Unknown publisher. The Run anyway button is highlighted.">
+            <span class="windows-window-close" aria-hidden="true">&times;</span>
+            <p class="windows-warning-title">Windows protected your PC</p>
+            <p class="windows-warning-copy">Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</p>
+            <dl class="windows-app-details"><div><dt>App:</dt><dd data-installer-name>ghostline_0.1.11_x64-setup.exe</dd></div><div><dt>Publisher:</dt><dd>Unknown publisher</dd></div></dl>
+            <div class="windows-warning-actions"><span class="windows-preview-button windows-highlight">Run anyway<svg class="install-click-pointer" viewBox="0 0 24 30" aria-hidden="true"><path d="M3 2v22l6-5 4 9 4-2-4-9h8Z" fill="white" stroke="#17283a" stroke-width="1.5" stroke-linejoin="round"/></svg></span><span class="windows-preview-button">Don&rsquo;t run</span></div>
+          </div>
+          <p class="install-preview-caption"><b>Choose &ldquo;Run anyway&rdquo; only if you trust the file.</b> Then follow the installer&rsquo;s prompts. If this option isn&rsquo;t available, contact us.</p>
+        </div>
+
+        <div class="install-preview-navigation"><button class="install-preview-back" type="button" data-install-back disabled>&larr; Back</button><span class="install-preview-count" role="status" aria-live="polite" data-install-count>Step 1 of 3</span><button class="install-preview-next" type="button" data-install-next>Next step &rarr;</button></div>
+        <p class="install-preview-disclaimer">Illustrations of Windows screens. Appearance and wording may vary.</p>
+      </div>
+
+      <p class="install-dialog-fine"><b>Want to check the file first?</b> Scan the downloaded installer with <a href="https://www.virustotal.com/gui/home/upload" target="_blank" rel="noopener noreferrer">VirusTotal</a> (free for personal, non-commercial use) or <a href="https://virusscan.jotti.org/" target="_blank" rel="noopener noreferrer">Jotti&rsquo;s malware scan</a> (free). A clean scan is not a guarantee of safety. If a scan flags a threat or Windows blocks installation, <a href="mailto:hello@ghostln.com?subject=Installing%20ghostline%20on%20Windows">contact us</a> before installing.</p>
       <div class="install-dialog-actions"><a class="btn" data-windows-download href="https://github.com/irealycode/ghostline_releases/releases/download/v0.1.11/ghostline_0.1.11_x64-setup.exe">Download Windows installer <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v13M6 11l6 6 6-6M5 20h14"/></svg></a><span data-installer-format>.exe &middot; Windows 10 and 11</span></div>
     </div>
   </dialog>
