@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e8edf0">
+  <title>Download ghostline for Windows and Mac | ghostline</title>
+  <meta name="description" content="Download the ghostline desktop app for Windows 10 and 11 or for Apple Silicon and Intel Macs. Sign in with the address your invitation went to.">
+  <!-- Shared with clients by link only: nothing on the site links here, and search engines leave it out. -->
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://ghostln.com/install/">
+  <meta property="og:title" content="Download ghostline for Windows and Mac">
+  <meta property="og:description" content="The ghostline desktop app for Windows 10 and 11 or for Apple Silicon and Intel Macs.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ghostln.com/install/">
+  <meta property="og:site_name" content="ghostline">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:image" content="https://ghostln.com/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" href="../assets/icon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../assets/icon-256.png">
+  <link rel="preload" href="../assets/instrument-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/instrument-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+  <script>
+    // Which computer this is, before anything is drawn: its download becomes the main one (install.js, below the cards).
+    (function () {
+      var ua = navigator.userAgent || "", p = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+      var phone = /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Mac/i.test(p) && navigator.maxTouchPoints > 1);
+      document.documentElement.setAttribute("data-os", phone ? "phone" : /Mac/i.test(p) ? "mac" : /Win/i.test(p) ? "windows" : "other");
+    })();
+  </script>
+  <script src="../script.js" defer></script>
+  <script src="install.js" defer></script>
+</head>
+<body class="install-page" id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap head-in">
+      <a class="mark" href="../"><img src="../assets/ghost.png" width="24" height="30" alt=""><span>ghostline</span></a>
+      <nav id="nav" aria-label="Main"><a href="../#month">The 30 days</a><a href="../#stack">What you get</a><a href="../#guarantee">Guarantee</a><a href="../#questions">Questions</a></nav>
+      <a class="btn btn-small" href="../#sample">Get the sample file <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+      <button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="install wrap" data-enter aria-labelledby="install-title">
+      <div class="install-head">
+        <h1 id="install-title">Download the ghostline due diligence software</h1>
+        <p class="lede">For Windows 10 and 11, and for Macs with Apple Silicon or Intel. Your cases stay on your own computer; sign in with the address your invitation went to.</p>
+        <p class="release" data-release>Version <b data-version>0.1.11</b>, released <time data-date datetime="2026-12-09">9 December 2026</time></p>
+      </div>
+
+      <p class="phone-note" role="note">ghostline runs on a Windows PC or a Mac. Open this page on that computer to install it, or send yourself the link.</p>
+
+      <h2 class="sr">Downloads</h2>
+      <div class="dl-cards" data-cards>
+        <article class="dl" data-os-card="windows" aria-labelledby="dl-windows">
+          <div class="dl-top">
+            <img class="dl-icon" src="../assets/icons/windows.svg" width="40" height="40" alt="">
+            <div>
+              <h3 id="dl-windows">Windows</h3>
+              <p class="dl-for">Windows 10 and 11, 64-bit</p>
+            </div>
+            <span class="dl-this">For this computer</span>
+          </div>
+          <a class="btn dl-go" data-asset="exe" href="https://github.com/irealycode/ghostline_releases/releases/download/v0.1.11/ghostline_0.1.11_x64-setup.exe">Download for Windows <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v13M6 11l6 6 6-6M5 20h14"/></svg></a>
+          <p class="dl-file"><span data-size="exe">13 MB</span> installer (.exe). Also as an <a data-asset="msi" href="https://github.com/irealycode/ghostline_releases/releases/download/v0.1.11/ghostline_0.1.11_x64_en-US.msi">MSI installer</a>, <span data-size="msi">15 MB</span>.</p>
+          <p class="dl-note">Windows may say &ldquo;Unknown publisher&rdquo; the first time. Choose <b>More info</b>, then <b>Run anyway</b>.</p>
+        </article>
+
+        <article class="dl" data-os-card="mac" aria-labelledby="dl-mac">
+          <div class="dl-top">
+            <img class="dl-icon" src="../assets/icons/apple.svg" width="33" height="40" alt="">
+            <div>
+              <h3 id="dl-mac">Mac</h3>
+              <p class="dl-for">Apple Silicon and Intel, one app for both</p>
+            </div>
+            <span class="dl-this">For this computer</span>
+          </div>
+          <a class="btn dl-go" data-asset="dmg" href="https://github.com/irealycode/ghostline_releases/releases/download/v0.1.11/ghostline_0.1.11_universal.dmg">Download for Mac <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v13M6 11l6 6 6-6M5 20h14"/></svg></a>
+          <p class="dl-file"><span data-size="dmg">32 MB</span> disk image (.dmg), signed and notarised by Apple.</p>
+          <p class="dl-note">Open it and drag ghostline into your Applications folder.</p>
+        </article>
+      </div>
+      <script>
+        // The main download first, for the screen reader too: moved before the page is drawn.
+        (function () {
+          var os = document.documentElement.getAttribute("data-os"), cards = document.querySelector("[data-cards]");
+          if (os === "mac") cards.insertBefore(cards.querySelector('[data-os-card="mac"]'), cards.firstElementChild);
+        })();
+      </script>
+
+      <p class="dl-after">It updates itself when a new version is out. <a href="https://github.com/irealycode/ghostline_releases/releases/latest" data-notes>Release files and SHA-256 checksums</a> &middot; Trouble installing? <a href="mailto:hello@ghostln.com?subject=Installing%20ghostline">Email hello@ghostln.com</a></p>
+    </section>
+  </main>
+
+  <footer class="foot"><div class="wrap foot-in"><a class="mark" href="../"><img src="../assets/ghost.png" width="22" height="28" alt=""><span>ghostline</span></a><p>ghostline is run by Sohaib Boulaich, Avenue Assalam, Hay Karima, Sal&eacute;, Morocco. <a href="mailto:hello@ghostln.com">hello@ghostln.com</a></p><nav aria-label="Legal"><a href="../terms.html">Terms &amp; conditions</a><a href="../privacy.html">Privacy policy</a></nav><p class="attr">Windows and Apple are trademarks of their owners.</p></div></footer>
+</body>
+</html>
