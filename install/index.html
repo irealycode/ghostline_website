@@ -22,7 +22,8 @@
   <link rel="apple-touch-icon" href="../assets/icon-256.png">
   <link rel="preload" href="../assets/instrument-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/instrument-sans-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../styles.css">
+  <!-- Change the version when install styles change so cached home-page CSS cannot hide the new layout. -->
+  <link rel="stylesheet" href="/styles.css?v=20261211-install-2">
   <script>
     // Which computer this is, before anything is drawn: its download becomes the main one (install.js, below the cards).
     (function () {
@@ -32,7 +33,7 @@
     })();
   </script>
   <script src="../script.js" defer></script>
-  <script src="install.js" defer></script>
+  <script src="/install/install.js?v=20261211-install-2" defer></script>
 </head>
 <body class="install-page" id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -68,7 +69,7 @@
           </div>
           <a class="btn dl-go" data-asset="exe" href="https://github.com/irealycode/ghostline_releases/releases/download/v0.1.11/ghostline_0.1.11_x64-setup.exe">Download for Windows <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v13M6 11l6 6 6-6M5 20h14"/></svg></a>
           <p class="dl-file"><span data-size="exe">13 MB</span> installer (.exe). Also as an <a data-asset="msi" href="https://github.com/irealycode/ghostline_releases/releases/download/v0.1.11/ghostline_0.1.11_x64_en-US.msi">MSI installer</a>, <span data-size="msi">15 MB</span>.</p>
-          <p class="dl-note">Windows may say &ldquo;Unknown publisher&rdquo; the first time. Choose <b>More info</b>, then <b>Run anyway</b>.</p>
+          <p class="dl-note">The Windows app is currently unsigned. We&rsquo;re working on code signing; installation steps appear when you download.</p>
         </article>
 
         <article class="dl" data-os-card="mac" aria-labelledby="dl-mac">
@@ -98,5 +99,21 @@
   </main>
 
   <footer class="foot"><div class="wrap foot-in"><a class="mark" href="../"><img src="../assets/ghost.png" width="22" height="28" alt=""><span>ghostline</span></a><p>ghostline is run by Sohaib Boulaich, Avenue Assalam, Hay Karima, Sal&eacute;, Morocco. <a href="mailto:hello@ghostln.com">hello@ghostln.com</a></p><nav aria-label="Legal"><a href="../terms.html">Terms &amp; conditions</a><a href="../privacy.html">Privacy policy</a></nav><p class="attr">Windows and Apple are trademarks of their owners.</p></div></footer>
+
+  <dialog class="install-dialog" aria-labelledby="windows-install-title" aria-describedby="windows-install-note">
+    <div class="install-dialog-in">
+      <form method="dialog" class="install-dialog-close"><button type="submit" aria-label="Close installation steps" autofocus>&times;</button></form>
+      <p class="install-dialog-label"><img src="../assets/icons/windows.svg" width="20" height="20" alt=""> Installing on Windows</p>
+      <h2 id="windows-install-title">A quick note before you install.</h2>
+      <p id="windows-install-note">The Windows app is currently unsigned, so Windows may show &ldquo;Unknown publisher&rdquo; or &ldquo;Windows protected your PC&rdquo;. <b>We&rsquo;re currently working on Windows code signing.</b></p>
+      <ol class="install-steps">
+        <li><div><h3>Download and check the installer</h3><p>Save the file using the button below. Before opening it, you can upload the installer to <a href="https://www.virustotal.com/gui/home/upload" target="_blank" rel="noopener noreferrer">VirusTotal</a> (free for personal, non-commercial use) or <a href="https://virusscan.jotti.org/" target="_blank" rel="noopener noreferrer">Jotti&rsquo;s malware scan</a> (free) to check it with multiple antivirus engines.</p></div></li>
+        <li><div><h3>Open the downloaded file</h3><p>Find the <b data-installer-kind>.exe</b> installer in your Downloads folder and double-click it.</p></div></li>
+        <li><div><h3>If SmartScreen appears</h3><p>Only if you trust the download, choose <b>More info</b>, then <b>Run anyway</b>. Follow the installer&rsquo;s prompts to finish.</p></div></li>
+      </ol>
+      <p class="install-dialog-fine">A clean scan is not a guarantee of safety. If a scan flags a threat or Windows won&rsquo;t let you continue, <a href="mailto:hello@ghostln.com?subject=Installing%20ghostline%20on%20Windows">contact us</a> before installing.</p>
+      <div class="install-dialog-actions"><a class="btn" data-windows-download href="https://github.com/irealycode/ghostline_releases/releases/download/v0.1.11/ghostline_0.1.11_x64-setup.exe">Download Windows installer <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v13M6 11l6 6 6-6M5 20h14"/></svg></a><span data-installer-format>.exe &middot; Windows 10 and 11</span></div>
+    </div>
+  </dialog>
 </body>
 </html>

@@ -1,5 +1,30 @@
 "use strict";
 
+// Keep the chosen EXE/MSI link current even when GitHub has refreshed the release in the background.
+(() => {
+  const dialog = document.querySelector(".install-dialog");
+  if (!dialog || typeof dialog.showModal !== "function") return;
+  const download = dialog.querySelector("[data-windows-download]");
+  for (const link of document.querySelectorAll('[data-asset="exe"], [data-asset="msi"]')) {
+    link.setAttribute("aria-haspopup", "dialog");
+    link.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const kind = link.dataset.asset === "msi" ? ".msi" : ".exe";
+      download.href = link.href;
+      dialog.querySelector("[data-installer-kind]").textContent = kind;
+      dialog.querySelector("[data-installer-format]").textContent = `${kind} · Windows 10 and 11`;
+      dialog.showModal();
+    });
+  }
+  // The native dialog handles Escape, focus trapping and returning focus to the download link.
+  dialog.addEventListener("click", (event) => {
+    if (event.target !== dialog) return;
+    const bounds = dialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+  });
+})();
+
 // The latest release, from GitHub: its version, date, file sizes and download links. Without an answer the page keeps
 // the links it was written with (a release that is still there), and the app updates itself once installed.
 (async () => {
