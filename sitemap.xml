@@ -1,6 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ghostln.com/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://ghostln.com/terms.html</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://ghostln.com/privacy.html</loc><lastmod>2026-11-30</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://ghostln.com/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://ghostln.com/assets/film-poster.webp</video:thumbnail_loc>
+      <video:title>ghostline: how a due diligence file is built, checked and signed</video:title>
+      <video:description>A five-minute walkthrough of ghostline, due diligence software for UK investigation firms: how a file is built from source, check and sign, with the source behind every line, the five questions owners ask first, and the 30-day analyst desk.</video:description>
+      <video:content_loc>https://ghostln.com/videos/ghostline-due-diligence-film.mp4</video:content_loc>
+      <video:duration>320</video:duration>
+      <video:publication_date>2026-12-12</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+    </video:video>
+  </url>
+  <url><loc>https://ghostln.com/terms.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://ghostln.com/privacy.html</loc><lastmod>2026-12-06</lastmod></url>
 </urlset>

@@ -93,9 +93,11 @@ if (player) {
   let seen = false;
   let ready = false;
   let stopped = false;
+  // Not on its own for someone whose browser is set to save data.
+  const lean = () => navigator.connection?.saveData === true;
   hero.muted = true;
   const sync = () => {
-    const play = ready && seen && !document.hidden && !player.open && !still.matches && !stopped;
+    const play = ready && seen && !document.hidden && !player.open && !still.matches && !stopped && !lean();
     if (play) hero.play().catch(() => {});
     else if (!hero.paused) hero.pause();
   };
@@ -113,15 +115,35 @@ if (player) {
   const begin = () => setTimeout(() => { ready = true; sync(); }, 900);
   if (document.readyState === "complete") begin();
   else addEventListener("load", begin, { once: true });
+  // The film in its own window, from the start or from a second in it: the links in the page, and #film or #film-t77 (the chapters in the page's markup).
+  const openFilm = (src, at = 0) => {
+    if (!video.src) video.src = src;
+    if (at) {
+      const seek = () => { video.currentTime = at; };
+      if (video.readyState >= 1) seek();
+      else video.addEventListener("loadedmetadata", seek, { once: true });
+    }
+    if (!player.open) player.showModal();
+    sync();
+    video.play().catch(() => {});
+  };
   for (const link of $$("[data-film]")) link.addEventListener("click", (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    if (!video.src) video.src = link.href;
-    player.showModal();
-    sync();
-    video.play().catch(() => {});
+    openFilm(link.href);
   });
-  player.addEventListener("close", () => { video.pause(); sync(); });
+  const fromHash = () => {
+    const m = /^#film(?:-t(\d+))?$/.exec(location.hash);
+    const link = $("[data-film]");
+    if (m && link) openFilm(link.href, Number(m[1] || 0));
+  };
+  fromHash();
+  addEventListener("hashchange", fromHash);
+  player.addEventListener("close", () => {
+    video.pause();
+    sync();
+    if (/^#film/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
+  });
   player.addEventListener("click", (e) => { if (e.target === player) player.close(); });
 }
 
