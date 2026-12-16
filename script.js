@@ -27,39 +27,6 @@ document.addEventListener("keydown", (e) => {
   burger.focus();
 });
 
-// --- the desk: a line of the report, and where it came from ---
-
-const desk = $("[data-desk]");
-if (desk) {
-  const source = $(".source", desk);
-  let at = "psc";
-  const choose = (key) => {
-    at = key;
-    for (const li of $$("[data-line]", desk)) $(".line", li).setAttribute("aria-pressed", String(li.dataset.line === key));
-    for (const s of $$("[data-source]", desk)) s.hidden = s.dataset.source !== key;
-    source.removeAttribute("data-sweep");
-    void source.offsetWidth;
-    source.setAttribute("data-sweep", "");
-  };
-  for (const li of $$("[data-line]", desk)) $(".line", li).addEventListener("click", () => choose(li.dataset.line));
-  for (const b of $$("[data-judge]", desk)) b.addEventListener("click", () => {
-    const li = $(`[data-line="${at}"]`, desk);
-    const yes = b.dataset.judge === "yes";
-    li.dataset.done = b.dataset.judge;
-    $(".state", li).textContent = yes ? "Confirmed by you" : "Rejected by you, left out of the report";
-    // On to the next one not judged yet.
-    const next = $$("[data-line]", desk).find((x) => !x.dataset.done);
-    const buttons = $$("[data-judge]", desk);
-    for (const x of buttons) x.disabled = true;
-    setTimeout(() => {
-      for (const x of buttons) x.disabled = false;
-      if (next) choose(next.dataset.line);
-      b.focus({ preventScroll: true });
-    }, 650);
-  });
-  source.setAttribute("data-sweep", "");
-}
-
 // --- what the records stage costs ---
 
 const calc = $("[data-calc]");
@@ -147,47 +114,159 @@ if (player) {
   player.addEventListener("click", (e) => { if (e.target === player) player.close(); });
 }
 
-// --- the sample file request ---
+// --- the Case Challenge request: three steps, and the brief they write as they go ---
 
-const form = $("[data-form]");
-if (form) {
+const cc = $("[data-challenge]");
+if (cc) {
   const conf = window.GHOSTLINE || {};
-  const msg = $(".form-msg", form);
-  const button = $('button[type="submit"]', form);
+  const steps = $$("[data-step]", cc);
+  const tabs = $$("[data-go]", cc);
+  const back = $("[data-back]", cc);
+  const next = $("[data-next]", cc);
+  const send = $("[data-send]", cc);
+  const msg = $(".cc-msg", cc);
+  const stamp = $("[data-stamp]", cc);
+  const scope = $(".cc-scope", cc);
+  const areas = $$('input[name="scope"]', cc);
+  const f = cc.elements;
+  const v = (name) => (f[name] ? String(f[name].value || "").trim() : "");
   const say = (text, bad = false) => {
     msg.textContent = text;
     msg.toggleAttribute("data-bad", bad);
   };
-  const good = (el) => (el.type === "email" ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()) : el.value.trim().length > 1);
-  const needed = $$("[required]", form);
-  for (const el of needed) el.addEventListener("input", () => { if (el.getAttribute("aria-invalid") === "true" && good(el)) el.removeAttribute("aria-invalid"); });
-  const draft = (d) => `mailto:${conf.email}?subject=${encodeURIComponent("Sample file")}&body=${encodeURIComponent(`Name: ${d.name}\nFirm: ${d.firm}\nEmail: ${d.email}\nUK reports a month: ${d.cases}\n`)}`;
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const bad = needed.filter((el) => !good(el));
-    for (const el of needed) el.toggleAttribute("aria-invalid", false);
-    for (const el of bad) el.setAttribute("aria-invalid", "true");
-    if (bad.length) {
-      say(bad[0].type === "email" ? "Enter a work email we can send the sample file to." : `Fill in “${bad[0].closest("label").firstChild.textContent.trim()}” first.`, true);
-      bad[0].focus();
-      return;
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  };
+  const b = (key) => $(`[data-b="${key}"]`, cc);
+
+  // The brief on the right: what they have chosen so far, in the words of the form.
+  const brief = () => {
+    const company = v("company");
+    b("company").replaceChildren(company ? el("mark", "", company) : el("span", "cc-tbc", "To be agreed together"));
+    const picked = areas.filter((a) => a.checked);
+    b("scope").replaceChildren(...(picked.length
+      ? picked.map((a) => { const li = el("li", "", a.value); li.append(el("small", "", a.dataset.src)); return li; })
+      : [el("li", "cc-tbc", "Nothing chosen yet")]));
+    const note = v("note");
+    $('[data-b-row="note"]', cc).hidden = !note;
+    b("note").textContent = note;
+    const firm = v("firm");
+    b("firm").replaceChildren(firm ? `${firm}, ${v("cases")} UK reports a month` : el("span", "cc-tbc", "Your firm"));
+  };
+
+  const emailOk = (s) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
+  const good = (input) => (input.type === "email" ? emailOk(input.value.trim()) : input.value.trim().length > 1);
+  const missing = (n) => (n.type === "email" ? "Enter a work email we can reply to." : `Fill in “${$("span", n.closest("label")).textContent.trim()}” first.`);
+  const check = (i) => {
+    if (i === 1) {
+      const ok = areas.some((a) => a.checked);
+      if (ok) scope.removeAttribute("aria-invalid");
+      else {
+        scope.setAttribute("aria-invalid", "true");
+        say("Choose at least one area for the research to cover.", true);
+        areas[0].focus();
+      }
+      return ok;
     }
-    const d = Object.fromEntries(new FormData(form).entries());
-    button.disabled = true;
+    if (i === 2) {
+      const needed = $$("[required]", steps[2]);
+      const bad = needed.filter((n) => !good(n));
+      for (const n of needed) n.toggleAttribute("aria-invalid", false);
+      for (const n of bad) n.setAttribute("aria-invalid", "true");
+      if (bad.length) {
+        say(missing(bad[0]), true);
+        bad[0].focus();
+        return false;
+      }
+    }
+    return true;
+  };
+
+  let at = 0;
+  const show = (i, focus = true) => {
+    at = i;
+    steps.forEach((s, n) => s.toggleAttribute("data-on", n === i));
+    tabs.forEach((t, n) => {
+      if (n === i) t.setAttribute("aria-current", "step");
+      else t.removeAttribute("aria-current");
+      t.toggleAttribute("data-done", n < i);
+    });
+    back.hidden = i === 0;
+    next.hidden = i === steps.length - 1;
+    send.hidden = i !== steps.length - 1;
+    say("");
+    if (!focus) return;
+    if (cc.getBoundingClientRect().top < 0) cc.scrollIntoView({ block: "start" });
+    $("legend", steps[i]).focus({ preventScroll: true });
+  };
+  const forward = (to) => {
+    for (let n = at; n < to; n++) if (!check(n)) return show(n, false), check(n);
+    show(to);
+  };
+
+  next.addEventListener("click", () => forward(at + 1));
+  back.addEventListener("click", () => show(at - 1));
+  for (const t of tabs) t.addEventListener("click", () => {
+    const to = Number(t.dataset.go);
+    if (to < at) show(to);
+    else if (to > at) forward(to);
+  });
+  // An error goes as soon as nothing is wrong any more.
+  const settle = () => {
+    if (!msg.hasAttribute("data-bad")) return;
+    const left = $('[aria-invalid="true"]', cc);
+    if (!left) say("");
+    else if (left.matches("input")) say(missing(left), true);
+  };
+  cc.addEventListener("input", (e) => {
+    if (e.target.getAttribute("aria-invalid") === "true" && good(e.target)) e.target.removeAttribute("aria-invalid");
+    brief();
+    settle();
+  });
+  cc.addEventListener("change", () => {
+    if (areas.some((a) => a.checked)) scope.removeAttribute("aria-invalid");
+    brief();
+    settle();
+  });
+
+  const payload = () => ({
+    name: v("name"), email: v("email"), firm: v("firm"), cases: v("cases"), company: v("company"),
+    scope: areas.filter((a) => a.checked).map((a) => a.value).join("; "), note: v("note"), website: v("website"),
+  });
+  const draft = (d) => `mailto:${conf.email}?subject=${encodeURIComponent(`Case Challenge: ${d.firm}`)}&body=${encodeURIComponent(
+    `Name: ${d.name}\nFirm: ${d.firm}\nEmail: ${d.email}\nUK reports a month: ${d.cases}\nCompany: ${d.company || "to be agreed together"}\nScope: ${d.scope}\nAlso look for: ${d.note || "nothing added"}\n`)}`;
+
+  cc.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    // Enter in a field moves on a step until the last one.
+    if (at < steps.length - 1) return forward(at + 1);
+    for (let n = 0; n < steps.length; n++) if (!check(n)) { if (n !== at) show(n, false), check(n); return; }
+    const d = payload();
+    send.disabled = true;
     say("Sending…");
     try {
       const r = await fetch(conf.endpoint, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(d) });
       if (!r.ok) throw new Error(String(r.status));
-      form.setAttribute("data-sent", "");
-      say(`Thank you. I will email the sample file to ${d.email} within 48 hours.`);
+      cc.setAttribute("data-sent", "");
+      stamp.textContent = "Sent";
+      stamp.setAttribute("data-sent", "");
+      $(".cc-brief", cc).setAttribute("aria-label", "Your challenge brief, sent");
+      say(`Brief sent. I will reply to ${d.email} to confirm the challenge suits your work, and to agree the company and scope with you before anything runs.`);
     } catch {
       // Their own email does the job when the server does not answer.
-      say("This could not be sent from here. ", true);
-      const a = document.createElement("a");
+      say("The brief could not be sent from here. ", true);
+      const a = el("a", "", "Send it from your email instead.");
       a.href = draft(d);
-      a.textContent = "Send it from your email instead.";
       msg.append(a);
-      button.disabled = false;
+      send.disabled = false;
     }
   });
+
+  cc.setAttribute("data-stepped", "");
+  $("[data-tabs]", cc).hidden = false;
+  show(0, false);
+  brief();
 }
